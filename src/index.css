@@ -149,7 +149,7 @@ button{
 }
 
 .btn {
-  @apply flex items-center justify-center gap-1.5 px-4 rounded-[10px] text-[13px] border-0 py-2.5 hover:opacity-85 active:scale-97 transition-opacity duration-150 transition-transform duration-100;
+  @apply flex items-center justify-center gap-1.5 px-4 rounded-[10px] text-[13px] border-0 py-2.5 hover:opacity-85 active:scale-97 transition duration-150;
   font-family: 'Syne', sans-serif;
   font-weight: 600;
   /* transition: opacity 0.15s, transform 0.1s; */

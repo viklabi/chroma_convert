@@ -1,14 +1,20 @@
 import { useState, useEffect } from "react";
 import CopyButton from "./CopyButton";
 
-export default function HexInput({ value, onChange, onCopy }) {
+interface HexInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  onCopy: () => void;
+}
+
+export default function HexInput({ value, onChange, onCopy }: HexInputProps) {
   const [localValue, setLocalValue] = useState(value);
 
   useEffect(() => {
     setLocalValue(value);
   }, [value]);
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setLocalValue(e.target.value);
     onChange(e.target.value);
   };

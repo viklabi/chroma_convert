@@ -5,8 +5,15 @@ const CHANNELS = [
   { id: "s", label: "S%", max: 100 },
   { id: "l", label: "L%", max: 100 },
 ];
+interface HslInputProps {
+  h: number;
+  s: number;
+  l: number;
+  onChange: (channel: string, value: number) => void;
+  onCopy: () => void;
+}
 
-export default function HslInput({ h, s, l, onChange, onCopy }) {
+export default function HslInput({ h, s, l, onChange, onCopy }: HslInputProps) {
   const vals = { h, s, l };
 
   return (
@@ -26,7 +33,7 @@ export default function HslInput({ h, s, l, onChange, onCopy }) {
               type="number"
               min={0}
               max={max}
-              value={vals[id]}
+              value={vals[id as keyof typeof vals]}
               onChange={(e) => onChange(id, Number(e.target.value))}
             />
             <span className="field-tag">{label}</span>

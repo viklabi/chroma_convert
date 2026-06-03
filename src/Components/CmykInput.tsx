@@ -1,14 +1,23 @@
 import CopyButton from "./CopyButton";
 
-const CHANNELS = [
+type CmykChannel = "c" | "m" | "y" | "k";
+const CHANNELS: { id: CmykChannel; label: string; tagClass: string }[] = [
   { id: "c", label: "C", tagClass: "c" },
   { id: "m", label: "M", tagClass: "m" },
   { id: "y", label: "Y", tagClass: "y" },
   { id: "k", label: "K", tagClass: "" },
 ];
+interface CmykInputProps {
+  c: number;
+  m: number;
+  y: number;
+  k: number;
+  onChange: (channel: CmykChannel, value: number) => void;
+  onCopy: () => void;
+}
 
-export default function CmykInput({ c, m, y, k, onChange, onCopy }) {
-  const vals = { c, m, y, k };
+export default function CmykInput({ c, m, y, k, onChange, onCopy }: CmykInputProps) {
+  const vals: Record<CmykChannel, number> = { c, m, y, k };
 
   return (
     <div className="card">

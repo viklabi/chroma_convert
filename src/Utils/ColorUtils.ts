@@ -1,4 +1,17 @@
-const ColorUtils = {
+interface ColorUtils {
+  hexToRgb(hex: string): { r: number; g: number; b: number } | null;
+  rgbToHex(r: number, g: number, b: number): string;
+  rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number };
+  hslToRgb(h: number, s: number, l: number): { r: number; g: number; b: number };
+  rgbToCmyk(r: number, g: number, b: number): { c: number; m: number; y: number; k: number };
+  cmykToRgb(c: number, m: number, y: number, k: number): { r: number; g: number; b: number };
+  rgbToOklch(r: number, g: number, b: number): { l: number; c: number; h: number };
+  oklchToRgb(l: number, c: number, h: number): { r: number; g: number; b: number };
+  getLuminance(r: number, g: number, b: number): number;
+  getContrastRatio(l1: number, l2: number): number;
+  getColorName(hex: string): string | null;
+}
+const ColorUtils: ColorUtils = {
   hexToRgb(hex) {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result
@@ -13,7 +26,7 @@ const ColorUtils = {
   rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
+    let h: number = 0, s: number, l: number = (max + min) / 2;
     if (max === min) {
       h = s = 0;
     } else {
@@ -31,11 +44,11 @@ const ColorUtils = {
 
   hslToRgb(h, s, l) {
     h /= 360; s /= 100; l /= 100;
-    let r, g, b;
+    let r: number, g: number, b: number;
     if (s === 0) {
       r = g = b = l;
     } else {
-      const hue2rgb = (p, q, t) => {
+      const hue2rgb: (p: number, q: number, t: number) => number = (p, q, t)=> {
         if (t < 0) t += 1; if (t > 1) t -= 1;
         if (t < 1 / 6) return p + (q - p) * 6 * t;
         if (t < 1 / 2) return q;
@@ -95,11 +108,12 @@ const ColorUtils = {
   },
 
   getColorName(hex) {
-    const names = {
+    interface ColorNameMap { [hex: string]: string; }
+    const names: ColorNameMap = {
       '#000000': 'Black', '#ffffff': 'White', '#ff0000': 'Red', '#00ff00': 'Lime', '#0000ff': 'Blue',
       '#ffff00': 'Yellow', '#00ffff': 'Cyan', '#ff00ff': 'Magenta', '#c0c0c0': 'Silver', '#808080': 'Gray',
-      '#800000': 'Maroon', '#808000': 'Olive', '#008000': 'Green', '#800080': 'Purple', '#008080': 'Teal',
-      '#000080': 'Navy', '#ffa500': 'Orange', '#ffc0cb': 'Pink', '#a52a2a': 'Brown', '#f0f8ff': 'AliceBlue',
+      '#800000': 'Maroon', '#808000': 'Olive', '#008000': 'Green', '#800080': 'Purple', '#₀₈₀₈₀': 'Teal',
+      '#₀₀₀₀₈₀': 'Navy', '#ffa5₀₀': 'Orange', '#ffc₀cb': 'Pink', '#a5₂a₂a': 'Brown', '#f₀f₈ff': 'AliceBlue',
       '#7fffd4': 'Aquamarine', '#f0ffff': 'Azure', '#f5f5dc': 'Beige', '#ffe4c4': 'Bisque', '#ffebcd': 'BlanchedAlmond',
       '#8a2be2': 'BlueViolet', '#deb887': 'BurlyWood', '#5f9ea0': 'CadetBlue', '#7fff00': 'Chartreuse',
       '#d2691e': 'Chocolate', '#ff7f50': 'Coral', '#6495ed': 'CornflowerBlue', '#fff8dc': 'Cornsilk',
@@ -127,9 +141,11 @@ const ColorUtils = {
     const lower = hex.toLowerCase();
     if (names[lower]) return names[lower];
     const rgb1 = this.hexToRgb(hex);
-    let closest = null, minDist = Infinity;
+    if (!rgb1) return null;
+    let closest: string | null = null, minDist = Infinity;
     for (const [h, name] of Object.entries(names)) {
       const rgb2 = this.hexToRgb(h);
+      if (!rgb2) continue;
       const d = Math.sqrt((rgb1.r - rgb2.r) ** 2 + (rgb1.g - rgb2.g) ** 2 + (rgb1.b - rgb2.b) ** 2);
       if (d < minDist) { minDist = d; closest = name; }
     }

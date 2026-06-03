@@ -5,8 +5,15 @@ const CHANNELS = [
   { id: "c", label: "C",  step: 0.001, max: 0.4 },
   { id: "h", label: "H°", step: 1,     max: 360 },
 ];
+interface OklchInputProps {
+  l: number;
+  c: number;
+  h: number;
+  onChange: (channel: string, value: number) => void;
+  onCopy: () => void;
+}
 
-export default function OklchInput({ l, c, h, onChange, onCopy }) {
+export default function OklchInput({ l, c, h, onChange, onCopy }: OklchInputProps) {
   const vals = { l, c, h };
 
   return (
@@ -28,7 +35,7 @@ export default function OklchInput({ l, c, h, onChange, onCopy }) {
               min={0}
               max={max}
               step={step}
-              value={vals[id]}
+              value={vals[id as keyof typeof vals]}
               onChange={(e) => onChange(id, parseFloat(e.target.value))}
             />
             <span className="field-tag">{label}</span>

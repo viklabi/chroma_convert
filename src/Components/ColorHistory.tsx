@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function HistorySwatch({ hex, onSelect }) {
+function HistorySwatch({ hex, onSelect }: { hex: string; onSelect: (hex: string) => void }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -29,7 +29,7 @@ function HistorySwatch({ hex, onSelect }) {
   );
 }
 
-export default function ColorHistory({ history, onSelect }) {
+export default function ColorHistory({ history, onSelect }: { history: string[]; onSelect: (hex: string) => void }) {
   if (!history.length) return null;
 
   return (

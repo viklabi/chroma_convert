@@ -1,4 +1,4 @@
-export default function ColorNameInput({ name }) {
+export default function ColorNameInput({ name }: { name: string | null }) {
   return (
     <div className="card">
       <div className="card-label">
