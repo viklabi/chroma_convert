@@ -17,7 +17,6 @@ export default function App() {
   const [rgb, setRgb] = useState<RgbState>({ r: 99, g: 102, b: 241 });
   const [history, setHistory] = useState<string[]>([]);
   const [toast, setToast] = useState<{ visible: boolean; message: string }>({ visible: false, message: "" });
-  //const [randomBg, setRandomBg] = useState('#c8ff20');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Derived values — computed fresh each render, no sync needed
@@ -37,7 +36,7 @@ export default function App() {
 
     const newHex = ColorUtils.rgbToHex(r, g, b);
     setRgb({ r, g, b });
-    setHistory((prev : string[]) => {
+    setHistory((prev: string[]) => {
       if (prev[0] === newHex) return prev;
       return [newHex, ...prev.filter((h) => h !== newHex)].slice(0, 10);
     });
@@ -96,14 +95,14 @@ export default function App() {
       <div className="relative overflow-x-hidden min-h-screen bg-[#0d0d0f] app-noise">
         <div className="app-inner relative z-1 max-w-300 mx-auto px-6 pt-10 pb-20">
           <header className="text-center mb-14">
-            <h1 className="text-[clamp(2.8rem,6vw,5rem)] font-extrabold tracking-[-0.03em] leading-none text-white">Chroma<span className="bg-linear-to-br from-[#c8ff20] to-[#20ffd4] bg-clip-text text-transparent">Convert</span></h1>
+            <h1 className="text-2xl sm:text-3xl md:text-[clamp(2.8rem,6vw,5rem)] font-extrabold tracking-[-0.03em] leading-none text-white">Chroma<span className="bg-linear-to-br from-[#c8ff20] to-[#20ffd4] bg-clip-text text-transparent">Convert</span></h1>
             <p className="mt-4 text-[#555] text-base font-normal tracking-[0.01em]">Universal color code converter — HEX · RGB · HSL · CMYK · OKLCH</p>
           </header>
           {/* grid-cols-[340px_1fr] md:grid-cols-1 */}
-          <div className="flex flex-col justify-center items-center gap-6 lg:flex-row lg:justify-around lg:items-start">
+          <div className="flex flex-col justify-center items-center gap-6 md:flex-row md:justify-around md:items-start">
 
             {/* Left column */}
-            <div className="w-9/12 lg:w-fit">
+            <div className="w-11/12 sm:w-10/12 md:w-fit">
               <ColorPreview
                 rgb={rgb}
                 hex={hex}
